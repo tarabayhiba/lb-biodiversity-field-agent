@@ -1,0 +1,346 @@
+[
+  {
+    "id": "france24_akkar_automatic_rifles",
+    "species": [
+      "White Stork",
+      "Common Crane",
+      "Egyptian Vulture",
+      "Great White Pelican",
+      "unidentified eagles"
+    ],
+    "location": "Akkar, North Lebanon",
+    "threat_type": "illegal_shooting",
+    "date": "2023-04-09",
+    "source_name": "France 24 Observers",
+    "source_url": "https://observers.france24.com/en/middle-east/20230417-lebanon-hunters-migratory-bird-slaughter-biodiversity",
+    "raw_excerpt": "Videos filmed in the Akkar region of northern Lebanon show people using “military weapons” to slaughter dozens of rare migratory birds. Our Observers say the weapons included M16s and AK-47 Kalashnikovs. The videos were posted online on April 9 and 10. [...] Some of the birds that have been killed are nationally protected species, like cranes, eagles, Egyptian vultures and several other kinds of birds of prey.",
+    "confidence": "high",
+    "review_note": null
+  },
+  {
+    "id": "gulfnews_brital_hunting_law",
+    "species": [
+      "Common Buzzard",
+      "Calandra Lark",
+      "Great White Pelican",
+      "Skylark",
+      "Chaffinch",
+      "hawks",
+      "harriers",
+      "storks",
+      "falcons",
+      "Eurasian Hoopoe"
+    ],
+    "location": "Brital, Bekaa Valley",
+    "threat_type": "illegal_shooting",
+    "date": "2017-10-28",
+    "source_name": "Gulf News (AP)",
+    "source_url": "https://gulfnews.com/world/mena/hunting-law-falls-prey-to-old-habits-in-lebanon-1.2163497",
+    "raw_excerpt": "BRITAL, Lebanon (AP) - To bird lovers, the scenes are upsetting. [...] Hunters in Brital used prohibited electronic bird callers and spinning lures to attract birds. Most hunters lacked licenses, and enforcement remained minimal. A taxidermist displayed stuffed protected species, including birds ringed in Europe for scientific research.",
+    "confidence": "medium",
+    "review_note": "AP wire piece; the field-visit date (Oct 28, 2017) is approximate -- reconstructed from the article text, not a precisely dated single incident."
+  },
+  {
+    "id": "mongabay_digital_trophies_study",
+    "species": [
+      "Honey Buzzard",
+      "White Stork",
+      "Black Stork",
+      "Great White Pelican",
+      "Egyptian Vulture",
+      "Steppe Eagle",
+      "Great Bustard",
+      "Barn Swallow",
+      "Eurasian Blackcap",
+      "European Bee-eater",
+      "Common Quail"
+    ],
+    "location": "Lebanon (nationwide, aggregate)",
+    "threat_type": "illegal_shooting",
+    "date": "2011-2023",
+    "source_name": "Mongabay",
+    "source_url": "https://news.mongabay.com/2025/04/trophies-shared-on-social-media-reveal-scale-of-mass-bird-slaughter-in-lebanon/",
+    "raw_excerpt": "Scanning more than 1,800 photos posted on Facebook and Instagram from 2011-2023, they found that 94% of the bird species photographed were illegal to hunt in Lebanon. [...] The researchers identified close to 30,000 birds belonging to 212 species in 1,844 photographs, with nearly 20 birds in each on average.",
+    "confidence": "low",
+    "review_note": "Aggregate multi-year study (Oryx journal, 2011-2023 social media photo analysis), not a single dated incident. 'date' and 'location' are necessarily aggregate/nationwide -- likely more useful as RAG background than as an extractor training example in its current form."
+  },
+  {
+    "id": "spnl_aammiq_wetland_cleanup",
+    "species": [
+      "wetland birds (unspecified)"
+    ],
+    "location": "Aammiq Wetland, Bekaa Valley",
+    "threat_type": "habitat_pollution",
+    "date": "2015-06-10",
+    "source_name": "SPNL",
+    "source_url": "https://www.spnl.org/responsible-hunters-clean-up-aammiq-wetland/",
+    "raw_excerpt": "The Society for the Protection of Nature in Lebanon participated in the clean-up of countless cartridge and other solid waste materials that are extremely harming the sensitive ecosystem of Aammiq Wetland. [...] With approximately 25 million shots fired in Lebanon annually, it is incumbent to determine whether changes in ammunition will substantially help in saving the wetlands and the birds that live in it.",
+    "confidence": "low",
+    "review_note": "Documents a volunteer clean-up/awareness action (spent cartridges, plastic litter, lead ammunition) rather than a specific poaching incident. Borderline fit for the 'threat report' schema -- kept because it documents a real, sourced habitat/pollution threat, but threat_type is inferred from context rather than a discrete reported event."
+  },
+  {
+    "id": "spnl_apu_guardians_feature",
+    "species": [
+      "European Goldfinch",
+      "Golden Eagle"
+    ],
+    "location": "Northern Metn; Terbol, North Lebanon (multiple sites)",
+    "threat_type": "market_trade",
+    "date": "2025-02",
+    "source_name": "SPNL",
+    "source_url": "https://www.spnl.org/guardians-of-lebanons-wildlife-inside-the-apus-fight-against-poaching/",
+    "raw_excerpt": "In February, APU conducted raids on bird markets in Northern Metn, targeting the sale of European Goldfinches, a species under threat due to excessive poaching. [...] On March 31, 2025, SPNL commented on worsening poaching activities in the Terbol area in northern Lebanon, calling for increased support to protect migratory birds.",
+    "confidence": "low",
+    "review_note": "Feature article bundling multiple distinct sub-incidents (Feb 2025 Northern Metn goldfinch market raid, a Golden Eagle rescue, and March 2025 Terbol poaching commentary) into one narrative piece. Extracted as a single record capturing the market-trade angle; recommend a human reviewer split this into 2-3 separate records for fine-tuning."
+  },
+  {
+    "id": "spnl_apu_two_vultures_rescue",
+    "species": [
+      "White Stork",
+      "Egyptian Vulture"
+    ],
+    "location": "poultry farm, North Lebanon (origin) / buyer in Bekaa Valley (rescue)",
+    "threat_type": "illegal_captivity_trade",
+    "date": "2025-02",
+    "source_name": "SPNL",
+    "source_url": "https://www.spnl.org/the-anti-poaching-units-mission-to-rescue-two-egyptian-vultures/",
+    "raw_excerpt": "The video reveals a large cage holding two storks, surrounded by chickens. [...] a brief glimpse of an Egyptian vulture's head appears behind the storks. [...] They trace the video to a poultry farm in northern Lebanon. [...] The farm owner in the north sold the birds to a buyer in the Bekaa Valley.",
+    "confidence": "medium",
+    "review_note": "Exact incident date not stated in the article body (only the Feb 10, 2025 publish date); dated to the month as an approximation."
+  },
+  {
+    "id": "spnl_arida_night_hunting",
+    "species": [
+      "Eurasian Nightjar",
+      "owls (unspecified)",
+      "Corncrake"
+    ],
+    "location": "Arida, Akkar (North Lebanon border area)",
+    "threat_type": "illegal_night_hunting",
+    "date": "2022-11-21",
+    "source_name": "SPNL",
+    "source_url": "https://www.spnl.org/illegal-night-hunting-in-arida-north-lebanon-violators-arrested-and-weapons-confiscated/",
+    "raw_excerpt": "Dozens of poachers were filmed using loud electro-acoustic lures and bright lamps to target protected species such as nightjar, owls, corncrake, and any other passing migratory bird. [...] a security patrol [...] arrested dozens of violators, issued arrest warrants against them and confiscated unlicensed hunting weapons.",
+    "confidence": "high",
+    "review_note": null
+  },
+  {
+    "id": "spnl_aghbe_honey_buzzard_massacre",
+    "species": [
+      "Honey Buzzard"
+    ],
+    "location": "Aghbe, Mount Lebanon",
+    "threat_type": "illegal_shooting",
+    "date": "2021-09-22",
+    "source_name": "SPNL",
+    "source_url": "https://www.spnl.org/mist-nets-were-confiscated-in-barja/",
+    "raw_excerpt": "On a pass near the village of Aghbe on 22 September [...] our teams found two plucking sites where poachers had evidently shot and butchered approximately 50 honey buzzards for consumption and/or sale within the last few days. [...] we discovered two freshly shot honey buzzards. One bird was still alive; but had to be euthanised due to its completely shattered wings and protruding bones.",
+    "confidence": "medium",
+    "review_note": "Source article ('Bird Protection Camp Activities') covers three separate patrol sites/dates in one piece: Barja (26 Sep 2021, mist-net confiscation), Aghbe (22 Sep 2021, honey buzzard massacre -- extracted here as the primary/most severe incident), and Batroun mountains (24 Sep 2021, swallow/bee-eater decoy hunting). Recommend splitting into 3 records for training data."
+  },
+  {
+    "id": "spnl_barja_birds_released_2020",
+    "species": [
+      "songbirds (unspecified)"
+    ],
+    "location": "Barja, Shouf, Mount Lebanon",
+    "threat_type": "illegal_trapping",
+    "date": "2020-05-14",
+    "source_name": "SPNL",
+    "source_url": "https://www.spnl.org/several-birds-trapped-in-nets-were-released-unharmed-in-barja/",
+    "raw_excerpt": "Together with the Lebanese Internal Security Forces (ISF) many mist nets with a total length of more than 500 meters were confiscated. Several birds trapped in the nets were released unharmed. [...] The estimated mean number of individual birds killed illegally is 248 per square kilometer each year.",
+    "confidence": "high",
+    "review_note": null
+  },
+  {
+    "id": "spnl_barja_nets_800m_2025",
+    "species": [
+      "songbirds (unspecified)"
+    ],
+    "location": "Barja, Mount Lebanon",
+    "threat_type": "illegal_trapping",
+    "date": "2025-04-17",
+    "source_name": "SPNL",
+    "source_url": "https://www.spnl.org/illegal-songbird-trapping-sites-shut-down-in-barja-lebanon-over-800-meters-of-nets-removed/",
+    "raw_excerpt": "More than 800 meters of bird extermination nets were removed in the Mount Lebanon town of Barja—one of the country's most notorious trapping hotspots. [...] the perpetrators behind the traps remain unidentified.",
+    "confidence": "high",
+    "review_note": null
+  },
+  {
+    "id": "spnl_chouf_bourjein_marjiyat",
+    "species": [
+      "songbirds (unspecified)"
+    ],
+    "location": "Bourjein-Marjiyat and Barja, Mount Lebanon",
+    "threat_type": "illegal_trapping",
+    "date": "2020-04",
+    "source_name": "SPNL",
+    "source_url": "https://www.spnl.org/joint-operation-against-songbird-trapping-in-chouf-mount-lebanon/",
+    "raw_excerpt": "On Monday, [SPNL] together with members of the Middle Eastern Sustainable Hunting Centre (MESHC) conducted field investigations around the city of Bourjein – Marjiyat, Mount Lebanon [...] Together with the [ISF] and the municipal police 4 mist nets with a total length of more than 100 metres were confiscated.",
+    "confidence": "medium",
+    "review_note": "Article gives the day of week ('Monday') rather than an exact date; article published April 14, 2020, so incident dated to that week."
+  },
+  {
+    "id": "spnl_czech_stork_tripoli",
+    "species": [
+      "White Stork (Ciconia ciconia)"
+    ],
+    "location": "near Tripoli, North Lebanon",
+    "threat_type": "illegal_shooting",
+    "date": "2025-04",
+    "source_name": "SPNL",
+    "source_url": "https://www.spnl.org/czech-white-stork-shot-down-in-northern-lebanon-spnl-and-partners-raise-alarm-over-escalating-poaching-crisis/",
+    "raw_excerpt": "a Czech-ringed white stork (Ciconia ciconia) was found severely injured near the northern city of Tripoli—an area notorious for illegal bird shootings during spring migration. [...] The stork was wearing a metal ring issued in the Czech Republic (number YK026) and had been tagged on May 28, 2022 in Bor u Tachov, Bohemia.",
+    "confidence": "high",
+    "review_note": null
+  },
+  {
+    "id": "spnl_akkar_beirut_raptor_slaughter_2023",
+    "species": [
+      "Lesser Spotted Eagle",
+      "Short-toed Eagle",
+      "Black Kite",
+      "Levant Sparrowhawk",
+      "Honey Buzzard",
+      "Montagu's Harrier",
+      "Marsh Harrier",
+      "Common Kestrel",
+      "Eurasian Hobby"
+    ],
+    "location": "Akkar and mountains east of Beirut, Lebanon",
+    "threat_type": "illegal_shooting",
+    "date": "2023-09-19",
+    "source_name": "SPNL",
+    "source_url": "https://www.spnl.org/illegal-mass-slaughter-of-eagles-falcons-in-lebanon-cabs-meshc-spnl-catch-poachers-with-police/",
+    "raw_excerpt": "The international bird protection camp in Lebanon started on 19 September 2023, the next day we have already been able to convict the first two poachers. [...] during our fieldwork in the districts of Beirut and Akkar, we found a total of 28 dead honey buzzards, 2 levant sparrowhawks and a marsh harrier within just a few hours.",
+    "confidence": "high",
+    "review_note": null
+  },
+  {
+    "id": "spnl_egyptian_vultures_illegal_farm_2021",
+    "species": [
+      "Egyptian Vulture"
+    ],
+    "location": "unspecified illegal farm, Lebanon (rescued birds relocated to Keyfoun rehab center)",
+    "threat_type": "illegal_captivity_trade",
+    "date": "2021-09-27",
+    "source_name": "SPNL",
+    "source_url": "https://www.spnl.org/egyptian-vultures-international-travels-with-a-twist/",
+    "raw_excerpt": "Back on September 27, 2021 the APU were able to rescue 3 Egyptian Vultures held in an illegal farm. [...] After receiving a call from an informant from one of the most dangerous areas in Lebanon [...] the Anti-Poaching Unit (APU) moved with the International Organization CABS [...] to rescue these birds.",
+    "confidence": "medium",
+    "review_note": "Specific farm location withheld/undisclosed in the source (informant safety); location field records what was reported."
+  },
+  {
+    "id": "spnl_golden_eagle_jal_el_dib",
+    "species": [
+      "Golden Eagle"
+    ],
+    "location": "rescued from Jal El Dib; released at Shouf Biosphere Reserve",
+    "threat_type": "illegal_captivity",
+    "date": "2025-04",
+    "source_name": "SPNL",
+    "source_url": "https://www.spnl.org/a-majestic-return-golden-eagle-released-into-the-wild-at-shouf-biosphere-reserve/",
+    "raw_excerpt": "The eagle [...] was rescued from illegal captivity in the coastal town of Jal El Dib. Held in violation of Lebanese environmental laws and international conventions on wildlife protection, the bird had been suffering the physical and psychological consequences of confinement.",
+    "confidence": "medium",
+    "review_note": "Exact rescue date not stated in the article body (only the April 7, 2025 publish date); dated to the month as an approximation."
+  },
+  {
+    "id": "spnl_qaraoun_kestrels_falconry",
+    "species": [
+      "Common Kestrel"
+    ],
+    "location": "near Qaraoun Lake, West Bekaa",
+    "threat_type": "illegal_falconry_use",
+    "date": "2021-10-01",
+    "source_name": "SPNL",
+    "source_url": "https://www.spnl.org/four-common-kestrel-rescued-near-qaraoun-lake/",
+    "raw_excerpt": "After a tipoff from the Litani Authority [...] took action and rescued four Common Kestrel falcons. Three of them were eye-tied which was proof that they were used for illegal hunting near Qaroun Lake where hunting is officially banned by authorities.",
+    "confidence": "high",
+    "review_note": null
+  },
+  {
+    "id": "spnl_barja_limesticks_2021",
+    "species": [
+      "songbirds (unspecified)"
+    ],
+    "location": "Barja, Mount Lebanon",
+    "threat_type": "illegal_trapping",
+    "date": "2021-04-05",
+    "source_name": "SPNL",
+    "source_url": "https://www.spnl.org/tackling-illegal-killing-and-saving-birds-from-limesticks-in-lebanon/",
+    "raw_excerpt": "The active illegal trapping site was reported by a sustainable hunter with 40 set limesticks freshly prepared in a bundle nearby. Several birds were found stuck to the sticks and those that could be saved were carefully cleaned up and released.",
+    "confidence": "high",
+    "review_note": null
+  },
+  {
+    "id": "spnl_qoubaiyat_arrest_2020",
+    "species": [
+      "migratory birds (unspecified, 10 seized)"
+    ],
+    "location": "Jard Al-Qoubaiyat / Al-Shanbouq, North Lebanon",
+    "threat_type": "illegal_hunting_arrest",
+    "date": "2020-09-01",
+    "source_name": "SPNL",
+    "source_url": "https://www.spnl.org/poachers-arrested-in-qoubaiyat-northern-lebanon/",
+    "raw_excerpt": "leading to the arrest of two hunters whose initials are F.N. [...] and M.U. [...] in the district of Jard Al-Qobayat/Al-Shanbouq for violating the Hunting Law No. 580 [...] The two offenders had been caught red-handed, with ten migrating birds they had already caught, whose hunting is specifically prohibited.",
+    "confidence": "high",
+    "review_note": "Names redacted to initials in the original source; kept as-is rather than expanding, consistent with SPNL's own reporting."
+  },
+  {
+    "id": "spnl_seagulls_costa_brava_2017",
+    "species": [
+      "seagulls (unspecified species)"
+    ],
+    "location": "Costa Brava, near Rafik Hariri International Airport, Beirut",
+    "threat_type": "illegal_shooting",
+    "date": "2017-01-21",
+    "source_name": "SPNL",
+    "source_url": "https://www.spnl.org/stop-illegal-seagulls-killing-in-lebanon/",
+    "raw_excerpt": "Lebanese environmental groups condemned the hunting of seagull off Beirut's southern shores, near the Rafik Hariri International Airport. [...] Images and a video have circulated online showing what is believed to be hunters killing seagulls in the Costa Brava area.",
+    "confidence": "medium",
+    "review_note": "Seagull species not specified beyond 'seagulls'; airport-adjacent context suggests this may be tied to bird-strike culling rather than pure poaching -- worth a human reviewer's judgment call."
+  },
+  {
+    "id": "cabs_stork_shooting_pattern",
+    "species": [
+      "White Stork",
+      "Black Stork"
+    ],
+    "location": "mountains east of Tripoli; Bekaa plateau (recurring hotspots)",
+    "threat_type": "illegal_shooting",
+    "date": null,
+    "source_name": "CABS (Komitee gegen den Vogelmord)",
+    "source_url": "https://www.komitee.de/en/campaigns-and-operations/lebanon/bird-shooting-in-lebanon/stork-shooting/",
+    "raw_excerpt": "Each year we receive reports of ‘stork massacres’, which often occur in the mountains east of the city of Tripoli in the north, as well as from the Bekaa plateau. [...] automatic rifles - such as Kalashnikovs - are regularly used by poachers for stork hunting.",
+    "confidence": "low",
+    "review_note": "Background/pattern page describing a recurring phenomenon across many years, not one dated incident -- no date field available. Useful as RAG context; weak as an extractor training example without a specific date."
+  },
+  {
+    "id": "spnl_deir_el_ahmar_storks_sighting",
+    "species": [
+      "White Stork (Ciconia ciconia)"
+    ],
+    "location": "Deir El Ahmar, Bekaa Valley",
+    "threat_type": "general_threat_context",
+    "date": "2025-03-14",
+    "source_name": "SPNL",
+    "source_url": "https://www.spnl.org/white-storks-grace-the-skies-of-lebanon-a-migration-marvel-in-deir-el-ahmar/",
+    "raw_excerpt": "SPNL's anti-poaching team captured a breathtaking moment—a flock of White Storks resting in the agricultural lands of Deir El Ahmar during their long migration. [...] illegal hunting and habitat destruction remain serious threats to these majestic travelers.",
+    "confidence": "low",
+    "review_note": "This is a sighting/awareness post, not a report of a specific threat incident -- no shooting, trapping, or seizure is described at this location/date. Included for completeness but should likely be excluded from fine-tuning data or re-labeled as a 'sighting' rather than 'threat_report'."
+  },
+  {
+    "id": "the961_white_stork_massacre_2021",
+    "species": [
+      "White Stork"
+    ],
+    "location": "Beqaa (initial incident); Byblos, Koura, Akkar (northward movement)",
+    "threat_type": "illegal_shooting",
+    "date": "2021-03-21",
+    "source_name": "The961 (via CABS/Twitter reporting)",
+    "source_url": "https://the961.com/white-stork-massacred-lebanon/",
+    "raw_excerpt": "In one instance, a gunned-down stork was found in Beqaa in the hands of two armed men riding a motorcycle. [...] As the flocks of storks moved north, they were shot at upon their arrival above Byblos, Koura, and in the northernmost Lebanese district, Akkar, where shooters used military-grade weapons.",
+    "confidence": "high",
+    "review_note": null
+  }
+]
