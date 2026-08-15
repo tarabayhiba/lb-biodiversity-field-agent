@@ -1,0 +1,27 @@
+# Dependency manifest for lb-biodiversity-field-agent.
+#
+# Pins reflect versions confirmed already working across this project's
+# independently-created venvs (main repo + -wdpa/-shortlist/-threatreports
+# sibling worktrees) as of this manifest's creation — not just latest-on-PyPI.
+#
+# Environment variable required for eBird-related code paths
+# (scripts/fetch_species_counts.py, tools/live_data.py):
+#   EBIRD_API_KEY — free key from https://ebird.org/api/keygen
+#   Never hardcode the key here; export it in your shell instead, e.g.:
+#     export EBIRD_API_KEY=your-key-here
+
+# Core data / HTTP — scripts/fetch_species_counts.py, tools/live_data.py, all notebooks
+requests==2.34.2
+pandas==3.0.5
+
+# Notebook tooling — plotting + running/exploring notebooks/*.ipynb
+matplotlib==3.11.1
+nbformat==5.11.0
+nbclient==0.11.0
+ipykernel==7.3.0
+
+# Geospatial extras — notebooks/02_wdpa_protected_areas.ipynb only
+geopandas==1.1.4
+shapely==2.1.2
+pyproj==3.7.2
+pyogrio==0.13.0
