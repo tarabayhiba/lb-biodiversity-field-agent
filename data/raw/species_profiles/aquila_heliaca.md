@@ -1,0 +1,12 @@
+# Eastern Imperial Eagle (Aquila heliaca)
+
+**IUCN Red List status:** Vulnerable (source: IUCN Red List assessment, corroborated by Wikipedia species infobox — listed as Vulnerable (IUCN 3.1) since 1994 — and independently confirmed by the "VU" IUCN code cited in Ramadan-Jaradi et al. (2020) Lebanon checklist; main threats are poaching, power-line collision, habitat degradation, and prey depletion). Note: multiple independent searches, including a direct Wikipedia infobox check, found no evidence of a status change from Vulnerable in the last ~15 years for this species, despite this being flagged as a species with a recent uplisting history — status is reported here as verified via current sources, not from model memory.
+
+## Habitat
+Breeds along the southern edge of taiga forests and in forest-steppe mosaics and woodland edges near wetlands, generally at low elevations, though pushed into montane areas in parts of eastern Europe by human pressure. Winters in more open habitats: grassland, plains, semi-desert, and cultivated land (source: Wikipedia, "Eastern imperial eagle").
+
+## Migratory pattern in Lebanon
+Reportedly bred once and overwintered once historically, but with no recent evidence of either. Currently a rare passage migrant, late February to mid-April and mid-September to October, along Lebanon's main migration routes, with records scattered across many localities including Aammiq, Barouk, Ehden, and Zahleh (source: Ramadan-Jaradi et al. (2020), "Updated checklist of the birds of Lebanon," Sandgrouse 42).
+
+## Field identification
+Large eagle, 68–90 cm long, wingspan 176–220 cm. Adult plumage is largely tar-like blackish-brown, contrasted by a well-demarcated creamy-to-golden-buff crown, hindneck, and neck sides, plus bold white spots on the shoulders visible on perched birds; the tail is narrowly dark-barred over grey with a broad black subterminal band. Juveniles are pale tawny-buff to sandy-yellow with heavy dark streaking on the throat, breast, mantle and forewing coverts, and whitish-cream lower back, rump and tail coverts contrasting with white-tipped blackish greater coverts; full adult plumage is reached at 5–6 years. In flight, the long wings appear relatively narrow and are held flat, not in a V, distinguishing it from some related eagles (source: Web search synthesis of multiple raptor identification sources, cross-checked against Wikipedia).

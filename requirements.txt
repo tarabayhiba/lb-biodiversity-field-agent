@@ -25,3 +25,7 @@ geopandas==1.1.4
 shapely==2.1.2
 pyproj==3.7.2
 pyogrio==0.13.0
+
+# RAG knowledge base — tools/rag.py (Chroma vector store + local embeddings)
+chromadb==1.5.9
+sentence-transformers==5.7.0
