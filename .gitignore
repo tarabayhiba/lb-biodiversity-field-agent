@@ -5,3 +5,6 @@ __pycache__/
 data/raw/*.csv
 data/raw/images/
 data/chroma/
+models/*/checkpoint.pt
+models/classifier_run1_backup/
+models/classifier_run2_regularized_backup/
