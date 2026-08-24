@@ -1,0 +1,19 @@
+{
+  "test_top1_accuracy": 0.532,
+  "test_top3_accuracy": 0.7586666666666667,
+  "best_val_accuracy": 0.5453333333333333,
+  "n_classes": 25,
+  "dropped_species": [
+    "aquila_chrysaetos",
+    "aquila_heliaca",
+    "buteo_buteo",
+    "aquila_clanga"
+  ],
+  "images_per_class": 200,
+  "train_size": 3500,
+  "val_size": 750,
+  "test_size": 750,
+  "epochs": 25,
+  "backbone": "efficientnet_b0 (ImageNet-pretrained, full fine-tune)",
+  "augmentation": "RandomResizedCrop(scale=0.75-1.0) + RandomHorizontalFlip + RandomRotation(15) + ColorJitter + RandomErasing(p=0.2)"
+}
