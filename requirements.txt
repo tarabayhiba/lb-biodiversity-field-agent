@@ -29,3 +29,8 @@ pyogrio==0.13.0
 # RAG knowledge base — tools/rag.py (Chroma vector store + local embeddings)
 chromadb==1.5.9
 sentence-transformers==5.7.0
+
+# Agent + UI — agent/*.py (ReAct loop against a local Ollama server),
+# app/streamlit_app.py, tests/**
+pytest==9.1.1
+streamlit==1.62.0
