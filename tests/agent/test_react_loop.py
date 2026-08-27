@@ -75,6 +75,32 @@ def test_confidence_gated_reflection_short_circuits_on_low_confidence():
     assert client.calls == 1  # loop short-circuits, doesn't ask the model again
 
 
+def test_multi_tool_chaining_across_two_calls():
+    responses = [
+        'Thought: identify species first\nAction: classify_species\nAction Input: {}\n',
+        'Thought: now check its status\nAction: rag_lookup\nAction Input: {"query": "aquila_heliaca status"}\n',
+        'Thought: done\nFinal Answer: It is an Eastern Imperial Eagle, listed as Vulnerable.\n',
+    ]
+    client = ScriptedLLMClient(responses)
+    registry = build_registry()
+    registry["classify_species"] = Tool(
+        name="classify_species", description="test",
+        run=lambda args: {"species": "aquila_heliaca", "confidence": 0.95, "top3": []},
+    )
+    registry["rag_lookup"] = Tool(
+        name="rag_lookup", description="test",
+        run=lambda args: {"results": [{"chunk": "Vulnerable", "source": "aquila_heliaca.md", "score": 0.9}]},
+    )
+    result = run_agent(
+        "what bird is this and is it endangered?", image="fake_photo", llm_client=client, registry=registry,
+    )
+
+    assert result["answer"] == "It is an Eastern Imperial Eagle, listed as Vulnerable."
+    assert result["clarification_needed"] is False
+    assert client.calls == 3
+    assert [s["action"] for s in result["steps"] if s.get("action")] == ["classify_species", "rag_lookup"]
+
+
 def test_unknown_tool_name_becomes_an_error_observation():
     responses = [
         'Thought: t\nAction: not_a_real_tool\nAction Input: {}\n',
