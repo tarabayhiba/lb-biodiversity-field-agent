@@ -577,5 +577,19 @@
     "raw_excerpt": "I'm very happy to share that since the project began in May 2022, we have rescued, treated and successfully released 21 birds. Eleven others are now rehabilitating in the centre, and we are still rescuing and treating more birds.",
     "confidence": "low",
     "review_note": "Describes IFAW/LAMB's Levant Operation for Bird Rescue project and cumulative rescue totals since May 2022, not a single dated incident."
+  },
+  {
+    "id": "spnl_esmat_crane_rescue_2020",
+    "species": [
+      "Common Crane"
+    ],
+    "location": "unspecified estuary, Lebanon (shooting site); private garden and Kayfoun, Mount Lebanon (rescue and treatment)",
+    "threat_type": "illegal_shooting",
+    "date": "2020",
+    "source_name": "SPNL",
+    "source_url": "https://www.spnl.org/back-to-life-how-spnl-saved-an-injured-crane/",
+    "raw_excerpt": "On their migratory route over Lebanon last autumn, a number of common cranes were massacred by random poachers. The flock of birds were lured to rest at an estuary with the help of electronic decoys. They were then slaughtered from military rifles and shotguns as soon as they started to land. Many died instantly, others flew away injured. One of them landed in a private garden. We named him \"Esmat\", after the person who found him and contacted us; knowing SPNL could save the crane. SPNL was then able to rescue and treat him, feed him and care for him along with other prey birds injured in different parts of Lebanon. After his treatment at SPNL bird Rescue Center at Mount Lebanon Hima Center (MLHC)-Kayfoun, Esmat was successfully released into the wild.",
+    "confidence": "medium",
+    "review_note": "Article published Jan 19, 2021 refers to the shooting as happening \"last autumn\" (i.e. autumn 2020) without a specific date; dated to the year 2020 as an approximation. The estuary where the shooting occurred is not named specifically in the source."
   }
 ]
