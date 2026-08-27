@@ -5,6 +5,13 @@ answer out, via agent.react_loop.run_agent — no separate frontend.
 
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
+# `streamlit run` sets sys.path[0] to this file's own directory (app/), not
+# the repo root, so the top-level `agent` package isn't importable otherwise.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 import streamlit as st
 
 from agent.react_loop import run_agent
