@@ -62,8 +62,42 @@ def test_classify_species_wrapper_with_image(monkeypatch):
     assert result["species"] == "aquila_heliaca"
 
 
-def test_extract_threat_report_stub_returns_error():
+def test_extract_threat_report_wrapper_success(monkeypatch):
+    monkeypatch.setattr(
+        tools_mod, "extract_threat_report",
+        lambda text: {"species": ["White Stork"], "location": "Akkar", "threat_type": "illegal_shooting", "date": "2023-04-09"},
+    )
     registry = tools_mod.build_registry()
     result = registry["extract_threat_report"].run({"text": "some report"})
+    assert result == {
+        "species": ["White Stork"], "location": "Akkar",
+        "threat_type": "illegal_shooting", "date": "2023-04-09",
+    }
+
+
+def test_extract_threat_report_wrapper_missing_text():
+    registry = tools_mod.build_registry()
+    result = registry["extract_threat_report"].run({})
     assert "error" in result
-    assert "not available" in result["error"]
+
+
+def test_extract_threat_report_wrapper_catches_exceptions(monkeypatch):
+    def boom(text):
+        raise RuntimeError("adapter not found")
+    monkeypatch.setattr(tools_mod, "extract_threat_report", boom)
+    registry = tools_mod.build_registry()
+    result = registry["extract_threat_report"].run({"text": "x"})
+    assert "adapter not found" in result["error"]
+
+
+def test_extract_threat_report_wrapper_parse_error(monkeypatch):
+    monkeypatch.setattr(
+        tools_mod, "extract_threat_report",
+        lambda text: {
+            "species": [], "location": None, "threat_type": None, "date": None,
+            "_raw_output": "garbage", "_parse_error": True,
+        },
+    )
+    registry = tools_mod.build_registry()
+    result = registry["extract_threat_report"].run({"text": "x"})
+    assert "error" in result

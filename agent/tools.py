@@ -14,13 +14,8 @@ local LLMs can't usefully round-trip image bytes through JSON text — so the
 image is bound per-run via `build_registry(image=...)` instead; the LLM's
 Action Input for this tool is just `{}`.
 
-Tool 2 (extract_threat_report) is a stub: Track B's fine-tuned extractor
-isn't ready yet (CLAUDE.md Stage 1 Track B). It's registered so the agent's
-prompt lists it and the ReAct loop can route to it, but calling it returns a
-graceful "not available" error instead of a real extraction, so the model
-doesn't fabricate threat-report fields. Swap in the real implementation
-later by replacing `_extract_threat_report_stub` with a call into Track B's
-extractor module — the registry entry's name/description/shape stay put.
+Tool 2 (extract_threat_report) wraps Track B's fine-tuned LoRA extractor
+(tools/threat_extractor.py), same as the other three tools.
 """
 
 from __future__ import annotations
@@ -31,6 +26,7 @@ from typing import Callable, Optional
 from tools.live_data import get_occurrence_data
 from tools.rag import rag_lookup
 from tools.species_classifier import ImageInput, classify_species
+from tools.threat_extractor import extract_threat_report
 
 
 @dataclass
@@ -72,14 +68,17 @@ def _get_occurrence_data_wrapper(args: dict) -> dict:
         return {"error": f"get_occurrence_data failed: {exc}"}
 
 
-def _extract_threat_report_stub(args: dict) -> dict:
-    return {
-        "error": (
-            "extract_threat_report is not available yet — Track B's fine-tuned "
-            "extractor is still in progress. Do not fabricate threat-report "
-            "fields; tell the user this tool is unavailable."
-        )
-    }
+def _extract_threat_report_wrapper(args: dict) -> dict:
+    text = args.get("text")
+    if not text:
+        return {"error": "extract_threat_report requires a non-empty 'text' string in Action Input"}
+    try:
+        result = extract_threat_report(text)
+    except Exception as exc:  # noqa: BLE001
+        return {"error": f"extract_threat_report failed: {exc}"}
+    if result.get("_parse_error"):
+        return {"error": "extract_threat_report couldn't parse a structured record from this text"}
+    return result
 
 
 def build_registry(image: Optional[ImageInput] = None) -> dict[str, Tool]:
@@ -119,10 +118,10 @@ def build_registry(image: Optional[ImageInput] = None) -> dict[str, Tool]:
             name="extract_threat_report",
             description=(
                 "Extract structured fields (species, location, threat_type, date) from "
-                "unstructured threat-report text. NOT YET AVAILABLE (Track B in progress) "
-                "— calling it returns an error; don't rely on it for now. "
-                'Action Input: {"text": "<report text>"}.'
+                "unstructured threat-report text (news/SPNL/CABS style). "
+                'Action Input: {"text": "<report text>"}. '
+                'Returns {"species", "location", "threat_type", "date"}.'
             ),
-            run=_extract_threat_report_stub,
+            run=_extract_threat_report_wrapper,
         ),
     }

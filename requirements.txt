@@ -30,6 +30,14 @@ pyogrio==0.13.0
 chromadb==1.5.9
 sentence-transformers==5.7.0
 
+# Threat-report extractor — tools/threat_extractor.py, notebooks/04_extractor_finetune.ipynb
+# (LoRA adapter fine-tune, CPU-only fp32 by default; the notebook also runs on a
+# Colab GPU via its IN_COLAB check, same pins there too)
+torch==2.13.0
+transformers==5.15.0
+peft==0.20.0
+accelerate==1.14.0
+
 # Agent + UI — agent/*.py (ReAct loop against a local Ollama server),
 # app/streamlit_app.py, tests/**
 pytest==9.1.1
