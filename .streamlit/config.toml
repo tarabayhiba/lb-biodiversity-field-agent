@@ -1,0 +1,7 @@
+# Lebanese-flag-inspired palette: red as the interactive accent, white as the
+# dominant background, a soft cedar-green tint for panels/widget backgrounds.
+[theme]
+primaryColor = "#D7141A"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#EAF4EE"
+textColor = "#14261E"
