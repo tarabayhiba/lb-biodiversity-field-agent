@@ -1,10 +1,8 @@
-"""Hand-rolled ReAct loop — ARCHITECTURE.md Tool 5.
+"""Hand-rolled ReAct loop: reason -> act -> observe -> repeat.
 
-reason -> act -> observe -> repeat, driven by the text protocol in
-agent/prompts.py and parsed by agent/parser.py, dispatching tool calls
-through agent/tools.py's registry. Implements confidence-gated reflection
-deterministically in the loop itself (not just via a prompt instruction) so
-a below-threshold classifier result can never reach the user as a guess.
+Confidence-gated reflection is enforced here in code, not just via prompt
+instruction, so a below-threshold classifier result never reaches the user
+as a guess.
 """
 
 from __future__ import annotations

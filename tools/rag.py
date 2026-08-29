@@ -1,43 +1,8 @@
-"""RAG knowledge base — Architecture component 3 (`tools/rag.py`).
-
-Chunks and embeds three document sets into a persisted Chroma collection —
-species profiles, protected-area descriptions, and SPNL/CABS/news incident
-summaries — and exposes `rag_lookup(query)` for the orchestrating agent
-(Stage 2), matching the ARCHITECTURE.md Tool 3 interface:
-    rag_lookup(query) -> [{chunk, source, score}, ...]
-
-Design notes:
-- Embeddings: `sentence-transformers/all-MiniLM-L6-v2`, run locally via
-  Chroma's built-in SentenceTransformerEmbeddingFunction (keeps the whole
-  stack free/offline per ARCHITECTURE.md's design decisions).
-- `source` in every result is the document's repo-relative file path
-  (e.g. `data/raw/species_profiles/aquila_heliaca.md`), so the agent can
-  cite exactly which file a claim came from — required by ARCHITECTURE.md
-  §1's source-traceability rule.
-- Chunking is a simple paragraph-aggregating splitter (see `_chunk_text`),
-  not a library (e.g. langchain's splitters), since the document set is
-  small (~70 short-to-medium markdown/text files) and a hand-rolled
-  splitter keeps the dependency footprint to just chromadb +
-  sentence-transformers, matching the project's "hand-rolled over
-  framework" preference (see ARCHITECTURE.md §5's ReAct-loop rationale,
-  same reasoning applies here).
-- Incident-report source text (`data/raw/threat_reports/source_text/*.txt`)
-  is scraped HTML-to-text and carries a lot of site chrome (nav menus,
-  login forms, share buttons, related-article teasers). `_clean_incident_text`
-  strips it with one heuristic — keep only lines >= MIN_CONTENT_LINE_LEN
-  characters — verified by hand against samples from every source domain
-  in the corpus (spnl.org, CABS, NPR, Gulf News, Mongabay, France24, IFAW,
-  EarthIsland, the961): real article paragraphs on these sites are long
-  single-line blocks after HTML-to-text conversion, while nav/button/login
-  chrome is short line-per-word/phrase. This is "light cleanup" per the
-  task brief, not a general-purpose readability extractor — it under-trims
-  in a few cases (e.g. related-article teaser paragraphs that happen to be
-  long survive), which is an acceptable trade for a one-week project scope.
-  Cleanup happens in-memory at ingest time; the original scraped files are
-  left untouched as the traceability source of truth.
+"""RAG knowledge base: chunks + embeds species profiles, protected-area
+descriptions, and incident summaries into Chroma, and exposes `rag_lookup(query)`.
 
 Usage:
-    python tools/rag.py --build            # (re)build the Chroma index
+    python tools/rag.py --build
     python tools/rag.py --query "what is the conservation status of the Egyptian vulture"
 """
 
@@ -62,7 +27,7 @@ EMBEDDING_MODEL_NAME = "all-MiniLM-L6-v2"
 
 CHUNK_SIZE_CHARS = 900
 CHUNK_OVERLAP_CHARS = 150
-MIN_CONTENT_LINE_LEN = 80  # incident-report cleanup threshold, see module docstring
+MIN_CONTENT_LINE_LEN = 80  # scraped nav/button chrome is short; real article lines aren't
 
 DEFAULT_TOP_K = 5
 
@@ -75,13 +40,8 @@ def _clean_incident_text(text: str) -> str:
 
 
 def _chunk_text(text: str, chunk_size: int = CHUNK_SIZE_CHARS, overlap: int = CHUNK_OVERLAP_CHARS) -> list[str]:
-    """Split text into paragraphs, then greedily pack paragraphs into ~chunk_size chunks.
-
-    Keeps paragraphs intact where possible (never splits mid-sentence unless a
-    single paragraph alone exceeds chunk_size); each chunk after the first
-    repeats the tail of the previous one (`overlap` chars) so a fact split
-    across a chunk boundary isn't lost from both sides.
-    """
+    """Pack paragraphs into ~chunk_size chunks; each chunk after the first repeats
+    the previous chunk's tail (`overlap` chars) so boundary facts aren't lost."""
     paragraphs = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
     if not paragraphs:
         return []
@@ -99,9 +59,7 @@ def _chunk_text(text: str, chunk_size: int = CHUNK_SIZE_CHARS, overlap: int = CH
     if current:
         chunks.append(current)
 
-    # A single paragraph longer than chunk_size passes through above unsplit
-    # (better an oversized chunk than a mid-sentence cut); hard-split only if
-    # it's egregiously large so embeddings don't choke on it.
+    # oversized paragraphs pass through unsplit above; hard-split only if huge
     final: list[str] = []
     for chunk in chunks:
         if len(chunk) <= chunk_size * 3:
@@ -167,9 +125,6 @@ def build_index(persist_dir: Path = CHROMA_DIR, reset: bool = True) -> chromadb.
             metadatas.append({"source": source, "category": category, "chunk_index": i})
 
     if ids:
-        # Chroma's SentenceTransformer embedding call is happier batched than
-        # handed thousands of chunks at once; this corpus is small enough
-        # (~70 documents) that one batch of a few hundred chunks is fine.
         collection.add(ids=ids, documents=texts, metadatas=metadatas)
 
     print(f"Indexed {len(ids)} chunks from {sum(counts_by_category.values())} documents:")
@@ -187,10 +142,7 @@ def _get_collection(persist_dir: Path = CHROMA_DIR) -> chromadb.Collection:
 def rag_lookup(query: str, k: int = DEFAULT_TOP_K, persist_dir: Path = CHROMA_DIR) -> list[dict]:
     """Retrieve the top-k chunks most relevant to `query`.
 
-    Returns [{chunk, source, score}, ...] per ARCHITECTURE.md Tool 3 —
-    `source` is the repo-relative file path the chunk came from, `score` is
-    cosine similarity in [-1, 1] (higher = more relevant; the collection is
-    built with hnsw:space="cosine", so score = 1 - cosine_distance).
+    `score` is cosine similarity in [-1, 1], higher = more relevant.
     """
     collection = _get_collection(persist_dir)
     results = collection.query(query_texts=[query], n_results=k)

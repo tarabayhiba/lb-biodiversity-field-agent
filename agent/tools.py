@@ -1,21 +1,9 @@
-"""Common tool-call interface for the orchestrating agent — Stage 2 ("Wrap
-each tool behind a common call signature") per ARCHITECTURE.md §4.
+"""Wraps the four tools behind one shape — Tool.run(action_input: dict) -> dict —
+so react_loop.py can dispatch on the LLM's `Action` name without knowing each
+tool's real signature. Wrappers never raise; they return {"error": str}.
 
-Wraps the four ARCHITECTURE.md tools (classify_species, rag_lookup,
-get_occurrence_data, extract_threat_report) behind one shape:
-    Tool.run(action_input: dict) -> dict
-so agent/react_loop.py can dispatch on the LLM's `Action` name without
-knowing each underlying tool's real Python signature. Every wrapper catches
-its own exceptions and returns {"error": str} instead of raising, so the
-loop can always inject a well-formed Observation regardless of tool outcome.
-
-Tool 1 (classify_species) doesn't take its image through Action Input —
-local LLMs can't usefully round-trip image bytes through JSON text — so the
-image is bound per-run via `build_registry(image=...)` instead; the LLM's
-Action Input for this tool is just `{}`.
-
-Tool 2 (extract_threat_report) wraps Track B's fine-tuned LoRA extractor
-(tools/threat_extractor.py), same as the other three tools.
+classify_species takes its image out-of-band via build_registry(image=...)
+instead of Action Input, since local LLMs can't round-trip image bytes as JSON.
 """
 
 from __future__ import annotations
@@ -82,8 +70,7 @@ def _extract_threat_report_wrapper(args: dict) -> dict:
 
 
 def build_registry(image: Optional[ImageInput] = None) -> dict[str, Tool]:
-    """Build the tool registry for one agent run, binding `image` (if any) to
-    the classify_species tool. Call once per run_agent() invocation."""
+    """Build the tool registry for one agent run, binding `image` to classify_species."""
     return {
         "classify_species": Tool(
             name="classify_species",

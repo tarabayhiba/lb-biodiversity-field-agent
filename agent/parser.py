@@ -1,21 +1,8 @@
-"""Tolerant parser for the ReAct text protocol (ARCHITECTURE.md Tool 5):
+"""Tolerant parser for the ReAct text protocol (Thought/Action/Action Input, or Final Answer).
 
-    Thought: <reasoning>
-    Action: <tool_name>
-    Action Input: <JSON args>
-
-or, terminally:
-
-    Thought: <reasoning>
-    Final Answer: <synthesized response>
-
-Local instruct models drift from this format more than hosted frontier
-models do, so parsing is tolerant of surrounding whitespace, markdown code
-fences around the JSON, and models that hallucinate an "Observation:" of
-their own (real observations are injected by the loop, never produced by
-the model — anything from "Observation:" onward is truncated before
-parsing). On failure, `parse_step` raises `ParseError` with a message
-specific enough to drive `prompts.build_retry_prompt`.
+Local models drift from the exact format, so this tolerates whitespace, markdown
+code fences around JSON, and hallucinated "Observation:" sections (real ones are
+injected by the loop, so anything from "Observation:" onward is stripped first).
 """
 
 from __future__ import annotations

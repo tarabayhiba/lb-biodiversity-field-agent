@@ -1,18 +1,9 @@
-"""Species image classifier — Architecture component 1 (`tools/species_classifier.py`).
+"""Species image classifier — loads the EfficientNet-B0 checkpoint fine-tuned in
+`notebooks/04_classifier_finetune.ipynb` and exposes `classify_species(image)`.
 
-Loads the EfficientNet-B0 checkpoint fine-tuned in
-`notebooks/04_classifier_finetune.ipynb` and exposes `classify_species(image)`
-matching `ARCHITECTURE.md` Tool 1's interface:
-    classify_species(image) -> {species, confidence, top3}
-
-- `species` matches the slug convention used by `data/raw/species_profiles/`
-  (e.g. "aquila_heliaca"), so the orchestrating agent (Stage 2) can pass a
-  classifier result straight into `rag_lookup`/species-profile lookup
-  without any translation step.
-- Per `ARCHITECTURE.md`, inference is CPU-viable at this model size — no GPU
-  required at serving time (training used one, inference doesn't need it).
-- The model is loaded lazily on first call and cached at module level, so
-  importing this module has no cost until `classify_species` is actually used.
+`species` matches the slug convention in `data/raw/species_profiles/`
+(e.g. "aquila_heliaca") so results feed straight into rag_lookup. The model
+loads lazily on first call, so importing this module is free.
 
 Usage:
     python tools/species_classifier.py path/to/photo.jpg

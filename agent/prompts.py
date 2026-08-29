@@ -1,4 +1,4 @@
-"""Prompt construction for the orchestrating agent (ARCHITECTURE.md Tool 5)."""
+"""Prompt construction for the orchestrating agent."""
 
 from __future__ import annotations
 

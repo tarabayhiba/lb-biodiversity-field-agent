@@ -1,24 +1,9 @@
-"""Fine-tuned threat-report extractor — Architecture component 2 (`tools/threat_extractor.py`).
+"""Fine-tuned threat-report extractor: turns unstructured SPNL/CABS/news text into
+`extract_threat_report(text) -> {species, location, threat_type, date}`.
 
-Turns unstructured SPNL/CABS/news text into a structured threat record, per
-`ARCHITECTURE.md` Tool 2's interface: `extract_threat_report(text) -> {species,
-location, threat_type, date}` (JSON). Backed by a LoRA adapter fine-tuned on
-`data/raw/threat_reports/threat_reports_draft.json` — see
-`notebooks/04_extractor_finetune.ipynb` for the fine-tune, the zero/few-shot
-baseline it's benchmarked against, and the held-out evaluation.
-
-Runtime deviation from `ARCHITECTURE.md` (documented in the notebook and
-`summary.md`): the base model is `Qwen/Qwen2.5-0.5B-Instruct` (below the
-architecture's 0.8B-4B range) run via plain HuggingFace `transformers` + `peft`
-LoRA on CPU, not Unsloth/QLoRA — the machine's network couldn't reasonably pull
-the CUDA `torch` build, and Unsloth/bitsandbytes 4-bit quantization are both
-CUDA-only. Served as a separate process/checkpoint from the orchestrator model
-(Stage 2), consistent with the architecture's runtime note — this module has no
-dependency on the orchestrator LLM.
-
-The model and tokenizer are lazy-loaded on first call and cached at module
-level, so importing this module is cheap and repeated calls don't reload the
-adapter from disk each time.
+LoRA adapter on `Qwen2.5-0.5B-Instruct`, run via HuggingFace `transformers` + `peft`
+on CPU (not Unsloth/QLoRA — those need CUDA, unavailable here). See
+`notebooks/04_extractor_finetune.ipynb` for the fine-tune and baseline comparison.
 
 Usage:
     python tools/threat_extractor.py "Videos filmed in Akkar show hunters..."
@@ -41,8 +26,7 @@ REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 ADAPTER_DIR = REPO_ROOT / "models/extractor_lora"
 BASE_MODEL = "Qwen/Qwen2.5-0.5B-Instruct"
 
-# Must match notebooks/04_extractor_finetune.ipynb's schema exactly — the
-# fine-tuned adapter was trained against this instruction and vocabulary.
+# must match notebooks/04_extractor_finetune.ipynb's training schema exactly
 THREAT_TYPES = [
     "illegal_shooting", "illegal_trapping", "illegal_night_hunting",
     "illegal_captivity", "illegal_captivity_trade", "illegal_falconry_use",
@@ -74,9 +58,7 @@ def _load():
             f"No adapter found at {ADAPTER_DIR} — run notebooks/04_extractor_finetune.ipynb first."
         )
     tokenizer = AutoTokenizer.from_pretrained(str(ADAPTER_DIR))
-    # float32, matching notebooks/04_extractor_finetune.ipynb's training setup — bf16 has no
-    # hardware support on this CPU and is ~150x slower here (benchmarked), so fp32 is used
-    # despite the larger footprint. Avoids a train/inference dtype mismatch either way.
+    # fp32: bf16 is ~150x slower on this CPU (benchmarked), and matches training dtype
     base = AutoModelForCausalLM.from_pretrained(BASE_MODEL, torch_dtype=torch.float32)
     model = PeftModel.from_pretrained(base, str(ADAPTER_DIR))
     model.eval()
@@ -101,10 +83,8 @@ def _parse_model_json(text: str) -> dict | None:
 def extract_threat_report(text: str) -> dict:
     """Extract {species, location, threat_type, date} from unstructured report text.
 
-    On a parse failure (malformed/non-JSON model output), returns the schema
-    with all fields empty/None plus `_raw_output` and `_parse_error: True` so
-    callers (the orchestrating agent, in Stage 2) can detect and handle it
-    rather than silently getting a well-formed-looking but wrong record.
+    On parse failure, returns empty fields plus `_raw_output` and `_parse_error: True`
+    so callers can detect it instead of silently getting a wrong record.
     """
     model, tokenizer = _load()
     messages = [

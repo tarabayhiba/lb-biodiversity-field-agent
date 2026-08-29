@@ -1,15 +1,11 @@
-"""Streamlit UI — thin interaction layer per ARCHITECTURE.md's "Streamlit UI"
-component. Photo upload + free-text question in, synthesized source-tagged
-answer out, via agent.react_loop.run_agent — no separate frontend.
-"""
+"""Streamlit UI: photo + question in, synthesized answer out, via agent.react_loop.run_agent."""
 
 from __future__ import annotations
 
 import sys
 from pathlib import Path
 
-# `streamlit run` sets sys.path[0] to this file's own directory (app/), not
-# the repo root, so the top-level `agent` package isn't importable otherwise.
+# `streamlit run` puts app/ on sys.path, not the repo root — add it so `agent` imports
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import streamlit as st
@@ -18,9 +14,7 @@ from agent.react_loop import run_agent
 
 st.set_page_config(page_title="Lebanon Biodiversity Field Agent", page_icon="🦅")
 
-# .streamlit/config.toml's primaryColor (red) only applies to focus/active
-# widget states by default — the file-uploader and chat-input buttons stay
-# plain at rest. This makes the red accent visible there too.
+# make the red theme accent visible on buttons at rest, not just focus/hover
 st.markdown(
     """
     <style>

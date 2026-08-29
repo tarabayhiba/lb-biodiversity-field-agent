@@ -1,9 +1,6 @@
-"""LLM client for the orchestrating agent — talks to a local Ollama server
-serving the orchestrator model (ARCHITECTURE.md Tool 5: Qwen2.5-7B-Instruct
-by default), kept separate from Tool 2's extractor checkpoint/process.
+"""LLM client for the orchestrating agent — talks to a local Ollama server.
 
-`LLMClient` is a Protocol so agent/react_loop.py can be tested against a
-scripted fake without a real Ollama server running.
+`LLMClient` is a Protocol so react_loop.py can be tested against a fake, no real Ollama needed.
 """
 
 from __future__ import annotations

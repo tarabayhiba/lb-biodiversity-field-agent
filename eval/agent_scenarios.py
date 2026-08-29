@@ -1,15 +1,8 @@
-"""Self-authored agent evaluation scenarios — CLAUDE.md Stage 3.
+"""Agent evaluation scenarios: poses a question (optionally with a photo) to
+`run_agent` and checks the right tools were called in order, confidence-gated
+reflection fires when it should, and source-traceable answers cite a source path.
 
-Each scenario poses a question (optionally with a photo) to `run_agent` and
-checks: the right tools were called, in the order that matters; confidence-gated
-reflection fires when it should; and where the answer should be source-traceable
-(ARCHITECTURE.md's rule for rag_lookup-derived claims), that it actually cites a
-source path.
-
-Requires the orchestrator LLM (Ollama, ARCHITECTURE.md Tool 5) to be running.
-`run_agent`'s default OllamaClient surfaces a clear error if it's unreachable —
-scenarios report that as a failure rather than crashing, so this script is safe
-to run before the model is pulled/serving.
+Requires Ollama running; if unreachable, scenarios fail cleanly instead of crashing.
 
 Usage:
     python eval/agent_scenarios.py
@@ -40,9 +33,7 @@ class Scenario:
 
 
 def _has_source_citation(answer: str) -> bool:
-    """rag_lookup's `source` is a repo-relative path (data/raw/...); a properly
-    source-tagged Final Answer should quote it, per ARCHITECTURE.md's rule that
-    every rag_lookup-derived claim must cite its source."""
+    """A properly source-tagged answer quotes rag_lookup's `source` path (data/raw/...)."""
     return "data/raw/" in answer
 
 
@@ -52,9 +43,8 @@ def _mentions_threat_extraction(answer: str) -> bool:
 
 
 def _blank_photo() -> io.BytesIO:
-    """A featureless synthetic image — no real bird content, so the classifier
-    should never be confident about it. Used to test the confidence-gated
-    reflection path without needing a curated fixture photo."""
+    """Featureless synthetic image so the classifier can't be confident — tests
+    the confidence-gated reflection path without a curated fixture photo."""
     from PIL import Image
 
     buf = io.BytesIO()
@@ -63,10 +53,7 @@ def _blank_photo() -> io.BytesIO:
     return buf
 
 
-# A real bird photo isn't tracked in this repo (curated training images live
-# outside version control), so the "confident classification" scenario is
-# opt-in via this env var rather than silently skipped or faked with a
-# meaningless synthetic image.
+# no real bird photo is tracked in this repo, so this scenario is opt-in via env var
 _SAMPLE_PHOTO_ENV = "EVAL_SAMPLE_PHOTO"
 
 SCENARIOS: list[Scenario] = [

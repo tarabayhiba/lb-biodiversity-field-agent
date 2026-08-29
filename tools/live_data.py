@@ -1,33 +1,10 @@
-"""Live regional occurrence data — Architecture component 4 (`tools/live_data.py`).
+"""Live regional occurrence data: wraps GBIF occurrence search and eBird's
+recent-observations endpoint behind one call signature.
 
-Wraps GBIF occurrence search and eBird's recent-observations endpoint behind a
-single call signature so the orchestrating agent (Stage 2) can treat both APIs
-as one tool and doesn't need to know which source answered.
-
-Conventions reused from `scripts/fetch_species_counts.py`:
-- No API key needed for GBIF.
-- eBird needs a free key from https://ebird.org/api/keygen, set as the
-  EBIRD_API_KEY environment variable — if it's missing, eBird is skipped
-  (not an error) and the result notes the omission.
-- `region` is an ISO-3166 country code string, e.g. "LB" for Lebanon. This is
-  the one region format both APIs already speak natively: GBIF's
-  occurrence/search takes a `country` param, and eBird's recent-observations
-  endpoints take a `regionCode` that accepts the same country codes (eBird
-  also supports subnational codes like "LB-BA" for Beirut governorate, so
-  passing one of those works too, just untested here). Lat/lon + radius was
-  the other option ARCHITECTURE.md's interface note allows, but a country
-  code needs no extra geocoding step and is enough for a project scoped to
-  "Lebanon's migratory corridor" as a whole.
-- `species=None` means "general sighting density for the region" — GBIF is
-  scoped to class Aves (taxonKey 212, same constant as fetch_species_counts.py)
-  and eBird returns all recently reported species. A `species` value (a
-  scientific name, e.g. "Ciconia nigra") filters both to that species.
-- GBIF queries add `hasCoordinate=true`, since this tool is for sighting
-  density/mapping, not raw record counts — so `counts["gbif"]` here will be
-  lower than the un-filtered per-species totals in
-  `data/raw/gbif_lebanon_species_counts.csv` (that script has no coordinate
-  filter). This is a deliberate scope difference between the two tools, not
-  a discrepancy to reconcile.
+`region` is an ISO-3166 country code (e.g. "LB"). `species=None` means general
+sighting density for the region; a scientific name filters both APIs to it.
+eBird is skipped (not an error) if EBIRD_API_KEY isn't set — get one free at
+https://ebird.org/api/keygen.
 
 Usage:
     python tools/live_data.py [--region LB] [--species "Ciconia nigra"]
@@ -73,23 +50,8 @@ class OccurrenceRecord:
 def get_occurrence_data(region: str = DEFAULT_REGION, species: Optional[str] = None) -> dict:
     """Current sighting density for `region` (ISO country code), optionally filtered to `species`.
 
-    Returns a dict with a consistent shape whether the data came from GBIF,
-    eBird, or both:
-        {
-            "region": str,
-            "species": str | None,
-            "sources_used": [str, ...],
-            "warnings": [str, ...],
-            "counts": {"gbif": int | None, "ebird": int | None, "total": int},
-            "date_range": {"earliest": str | None, "latest": str | None},
-            "records": [OccurrenceRecord-shaped dict, ...],
-        }
-
-    `counts["gbif"]` is GBIF's true total match count (not capped by the
-    sample size below); `counts["ebird"]` is the number of eBird records
-    returned (eBird's recent-observations endpoints don't expose a separate
-    total). `records` is a bounded sample (GBIF_SAMPLE_LIMIT / eBird's
-    back-window) for density/mapping purposes, not an exhaustive record set.
+    Returns {region, species, sources_used, warnings, counts, date_range, records}.
+    `records` is a bounded sample (GBIF_SAMPLE_LIMIT / eBird's back-window), not exhaustive.
     """
     warnings: list[str] = []
     sources_used: list[str] = []
@@ -137,7 +99,7 @@ def _fetch_gbif(region: str, species: Optional[str]) -> tuple[list[OccurrenceRec
     params = {
         "country": region,
         "limit": GBIF_SAMPLE_LIMIT,
-        "hasCoordinate": "true",
+        "hasCoordinate": "true",  # for mapping; makes counts lower than fetch_species_counts.py's
     }
     if species:
         params["scientificName"] = species
