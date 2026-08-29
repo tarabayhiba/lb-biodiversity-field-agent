@@ -17,6 +17,43 @@ import streamlit as st
 from agent.react_loop import run_agent
 
 st.set_page_config(page_title="Lebanon Biodiversity Field Agent", page_icon="🦅")
+
+# .streamlit/config.toml's primaryColor (red) only applies to focus/active
+# widget states by default — the file-uploader and chat-input buttons stay
+# plain at rest. This makes the red accent visible there too.
+st.markdown(
+    """
+    <style>
+    [data-testid="stFileUploaderDropzone"] button,
+    button[kind="secondary"] {
+        border-color: #D7141A;
+        color: #D7141A;
+    }
+    [data-testid="stFileUploaderDropzone"] button:hover,
+    button[kind="secondary"]:hover {
+        border-color: #D7141A;
+        color: #FFFFFF;
+        background-color: #D7141A;
+    }
+    [data-testid="stChatInputSubmitButton"],
+    [data-testid="stChatInput"] button {
+        background-color: #D7141A;
+        border-color: #D7141A;
+    }
+    [data-testid="stChatInputSubmitButton"]:hover,
+    [data-testid="stChatInput"] button:hover {
+        background-color: #A80F14;
+        border-color: #A80F14;
+    }
+    [data-testid="stChatInputSubmitButton"] svg,
+    [data-testid="stChatInput"] button svg {
+        fill: #FFFFFF;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 st.title("🦅 Lebanon Biodiversity Field Agent")
 st.caption(
     "Upload a bird photo and/or ask a question about species, protected areas, "
